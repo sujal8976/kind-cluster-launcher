@@ -2,9 +2,22 @@
 
 echo "🚀 KIND Cluster Setup Script"
 
-# Prompt for cluster name
-read -p "Enter cluster name [default: kind-cluster]: " CLUSTER_NAME
-CLUSTER_NAME=${CLUSTER_NAME:-kind-cluster}
+# Function to check if cluster exists
+function cluster_exists() {
+  kind get clusters 2>/dev/null | grep -wq "$1"
+}
+
+# Prompt for cluster name with existence check
+while true; do
+  read -p "Enter cluster name [default: kind-cluster]: " CLUSTER_NAME
+  CLUSTER_NAME=${CLUSTER_NAME:-kind-cluster}
+
+  if cluster_exists "$CLUSTER_NAME"; then
+    echo "⚠️  Cluster '$CLUSTER_NAME' already exists. Please choose a different name."
+  else
+    break
+  fi
+done
 
 # Prompt for number of control-plane nodes
 read -p "Number of control-plane nodes [default: 1]: " CP_NODES
