@@ -69,5 +69,23 @@ This limitation can create a gap in testing and complicate exposing applications
 4. Follow the prompts to configure your cluster.
 ---
 
+## 📸 Screenshots
+
+Here’s how the script looks in action:
+
+<p align="center">
+  <img src="screenshots/ss_1.png" alt="Prompting for cluster details" width="400" height="450"/>
+  <img src="screenshots/ss_2.png" alt="Generated kind-config.yaml" width="500" height="450"/>
+</p>
+
+**NOTE:** If you want Ingress or LoadBalancer support, Make sure to run **cloud-provider-kind** in background.
+
+<p align="center">
+  <img src="screenshots/ss_3.png" alt="Cluster creation in progress" width="600"/>
+  <img src="screenshots/ss_4.png" alt="Cluster summary after creation" width="600"/>
+</p>
+
+---
+
 ## 📂 Generated Files
 `kind-config.yaml`: Auto-generated KIND cluster configuration. 
